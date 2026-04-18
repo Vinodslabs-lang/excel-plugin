@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  <Id>77fd83f3-c06f-4e11-9016-a02928a6f344</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Bulk SMS Excel</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Bulk SMS"/>
+  <Description DefaultValue="Send templated bulk SMS messages from Excel."/>
+  <IconUrl DefaultValue="http://localhost:3200/taskpane/assets/icon.svg"/>
+  <HighResolutionIconUrl DefaultValue="http://localhost:3200/taskpane/assets/icon.svg"/>
+  <SupportUrl DefaultValue="https://localhost:3200/help"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3200</AppDomain>
+    <AppDomain>http://localhost:3200</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="http://localhost:3200/taskpane/index.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xsi:type="ov:VersionOverridesV1_1">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="BulkSms.Group">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="BulkSms.ShowPane">
+                  <Label resid="ShowTaskpane.Label"/>
+                  <Supertip>
+                    <Title resid="ShowTaskpane.Label"/>
+                    <Description resid="ShowTaskpane.Description"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>BulkSmsTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="http://localhost:3200/taskpane/assets/icon.svg"/>
+        <bt:Image id="Icon.32" DefaultValue="http://localhost:3200/taskpane/assets/icon.svg"/>
+        <bt:Image id="Icon.80" DefaultValue="http://localhost:3200/taskpane/assets/icon.svg"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://localhost:3200/help"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="http://localhost:3200/taskpane/index.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Open Bulk SMS"/>
+        <bt:String id="Group.Label" DefaultValue="Bulk SMS"/>
+        <bt:String id="ShowTaskpane.Label" DefaultValue="Bulk SMS"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the Bulk SMS task pane to authenticate, map columns, and send messages."/>
+        <bt:String id="ShowTaskpane.Description" DefaultValue="Open the Bulk SMS task pane."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

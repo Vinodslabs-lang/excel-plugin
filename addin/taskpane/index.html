@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk SMS</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Excel Add-in</p>
+          <h1>Bulk SMS</h1>
+        </div>
+        <div id="sessionBadge" class="session-badge hidden"></div>
+      </header>
+
+      <section id="alertBox" class="alert hidden"></section>
+
+      <section id="loginCard" class="card">
+        <h2>Login</h2>
+        <label class="field">
+          <span>Username</span>
+          <input id="username" type="text" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <input id="apiKey" type="password" autocomplete="current-password" />
+        </label>
+        <button id="loginButton" class="primary">Submit</button>
+      </section>
+
+      <section id="workspace" class="hidden">
+        <section class="card grid-card">
+          <div class="card-header">
+            <div>
+              <h2>Campaign</h2>
+              <p class="muted">Template, sender ID, and row window</p>
+            </div>
+            <button id="logoutButton" class="ghost">Logout</button>
+          </div>
+
+          <div class="pill-row">
+            <div class="pill">
+              <span>Username</span>
+              <strong id="loggedInUser">-</strong>
+            </div>
+            <div class="pill">
+              <span>Credits</span>
+              <strong id="creditsValue">0</strong>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Template</span>
+            <select id="templateSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>Sender ID</span>
+            <select id="senderSelect"></select>
+          </label>
+
+          <div class="row-grid">
+            <label class="field">
+              <span>From Row</span>
+              <input id="fromRow" type="number" min="2" value="2" />
+            </label>
+            <label class="field">
+              <span>To Row</span>
+              <input id="toRow" type="number" min="2" value="2" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Message</h2>
+          <label class="field">
+            <span>Template Message</span>
+            <textarea id="messageEditor" rows="5"></textarea>
+          </label>
+          <label class="field">
+            <span>Mobile Number Column</span>
+            <select id="mobileColumnSelect"></select>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Variable Mapping</h2>
+              <p class="muted">Map template variables to sheet columns or custom text</p>
+            </div>
+            <button id="refreshHeadersButton" class="ghost">Refresh Headers</button>
+          </div>
+          <div id="variableMappings" class="mapping-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Preview</h2>
+          <p id="previewText" class="preview-box">Select a template to preview the message.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Dispatch</h2>
+              <p class="muted">Batched at 100 rows and throttled to 10 requests per second</p>
+            </div>
+          </div>
+          <button id="sendButton" class="primary">Send SMS</button>
+          <p id="progressText" class="muted"></p>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./taskpane.js"></script>
+  </body>
+  </html>
